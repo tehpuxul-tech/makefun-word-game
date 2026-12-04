@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rantai Kata — Word Chain</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- ============ TITLE / HOW TO PLAY ============ -->
+  <section id="screen-title" class="screen">
+    <div class="masthead">
+      <h1>RANTAI<span>KATA</span></h1>
+      <p class="tagline">Word Chain &middot; Indonesia + English &middot; satu rantai, dua bahasa</p>
+    </div>
+    <div class="howto">
+      <h2>CARA MAIN</h2>
+      <ol>
+        <li><b>Susun kata dari rak huruf</b> — klik ubin atau ketik di keyboard, lalu <b>Enter</b> untuk mengirim.</li>
+        <li><b>Rantai:</b> kata berikut harus diawali <b>huruf terakhir</b> kata sebelumnya. Contoh: <b>BUKU → ULAR → RUMAH</b>.</li>
+        <li><b>Dua bahasa:</b> kata Indonesia <span class="tag id">ID</span> dan Inggris <span class="tag en">EN</span> sama-sama sah — campur sesukamu!</li>
+        <li><b>Ubin emas ★ = +50 poin.</b> Rantai panjang = bonus beruntun. Tiap 5 kata naik level, timer makin cepat.</li>
+        <li><b>3 nyawa:</b> kata salah atau waktu habis mengurangi nyawa. Rak bisa diganti 3&times; per ronde.</li>
+      </ol>
+      <p class="twist">Twist-nya: huruf awalmu ditentukan kata sebelumnya, dan kata itu harus bisa disusun dari 8 ubin di rakmu — jadi tiap giliran adalah teka-teki huruf dadakan.</p>
+      <p class="controls">Kontrol: klik ubin / ketik huruf &middot; Enter = kirim &middot; Backspace = hapus huruf &middot; Esc = bersihkan kata</p>
+    </div>
+    <button id="btn-start" class="big">▶ MULAI MAIN</button>
+    <p id="best-score" class="best"></p>
+  </section>
+
+  <!-- ============ PLAYING ============ -->
+  <section id="screen-play" class="screen" hidden>
+    <header class="hud">
+      <div class="hud-box"><span class="label">SKOR</span><span id="hud-score" class="value">0</span></div>
+      <div class="hud-box"><span class="label">LEVEL</span><span id="hud-level" class="value">1</span></div>
+      <div class="hud-box"><span class="label">BERUNTUN</span><span id="hud-streak" class="value">0</span></div>
+      <div class="hud-box"><span class="label">NYAWA</span><span id="hud-lives" class="value hearts">♥♥♥</span></div>
+      <div class="hud-box"><span class="label">GANTI RAK</span><span id="hud-reshuffles" class="value">3</span></div>
+    </header>
+    <div class="timer-wrap">
+      <div id="timer-bar"></div>
+      <span id="timer-text">20 dtk</span>
+    </div>
+    <div class="required">
+      Kata berikut harus diawali huruf: <span id="required-letter">—</span>
+    </div>
+    <div id="chain" class="chain"></div>
+    <div id="current-word" class="current-word empty">···</div>
+    <div id="rack" class="rack"></div>
+    <div class="actions">
+      <button id="btn-submit" class="btn go">KIRIM ⏎</button>
+      <button id="btn-clear" class="btn">HAPUS ⌫</button>
+      <button id="btn-reshuffle" class="btn">GANTI RAK (3×)</button>
+    </div>
+    <p id="feedback" class="info"></p>
+    <p class="hint">Aturan singkat: huruf awal = huruf akhir kata sebelumnya &middot; susun dari rak &middot; ubin emas ★ +50</p>
+  </section>
+
+  <!-- ============ GAME OVER ============ -->
+  <section id="screen-over" class="screen" hidden>
+    <h1 class="over-title">RANTAI PUTUS!</h1>
+    <p id="final-reason" class="reason"></p>
+    <div class="results">
+      <div class="result-box big"><span class="label">SKOR AKHIR</span><span id="final-score" class="value">0</span></div>
+      <div class="result-box"><span class="label">KATA</span><span id="final-words" class="value">0</span></div>
+      <div class="result-box"><span class="label">KATA TERPANJANG</span><span id="final-longest" class="value">—</span></div>
+      <div class="result-box"><span class="label">LEVEL</span><span id="final-level" class="value">1</span></div>
+    </div>
+    <p id="final-chain" class="final-chain"></p>
+    <p id="final-best" class="best"></p>
+    <button id="btn-again" class="big">↻ MAIN LAGI</button>
+  </section>
+
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
