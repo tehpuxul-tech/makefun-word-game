@@ -1,0 +1,123 @@
+/* Rantai Kata — warm batik-inspired palette, big readable text. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #0f3d3e;
+  background-image: radial-gradient(circle at 20% 10%, #17605c 0%, transparent 55%),
+    radial-gradient(circle at 85% 90%, #7a4a12 0%, transparent 50%);
+  color: #fdf6e3;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+#app { max-width: 1080px; margin: 0 auto; padding: 18px 22px 26px; }
+.screen { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+[hidden] { display: none !important; }
+
+/* ---- title ---- */
+.masthead { text-align: center; margin-top: 6px; }
+.masthead h1 {
+  font-size: 76px; letter-spacing: 6px; line-height: 1; color: #ffd166;
+  text-shadow: 0 4px 0 #7a4a12, 0 8px 18px rgba(0,0,0,.45);
+}
+.masthead h1 span { color: #fdf6e3; }
+.tagline { font-size: 19px; color: #a8d8d2; margin-top: 8px; }
+.howto {
+  background: rgba(253,246,227,.96); color: #1d2b2a; border-radius: 14px;
+  padding: 18px 26px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+.howto h2 { font-size: 22px; letter-spacing: 3px; color: #0f3d3e; margin-bottom: 10px; }
+.howto ol { margin-left: 22px; font-size: 17px; line-height: 1.55; }
+.howto li { margin-bottom: 5px; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; color: #fff;
+  border-radius: 4px; padding: 1px 6px; vertical-align: 1px; }
+.tag.id { background: #c0392b; }
+.tag.en { background: #2471a3; }
+.twist { margin-top: 10px; font-size: 16px; font-style: italic; color: #5b4636; }
+.controls { margin-top: 6px; font-size: 14px; color: #6b7c7a; }
+.big {
+  font-size: 26px; font-weight: 800; letter-spacing: 2px; color: #1d2b2a;
+  background: linear-gradient(#ffd166, #f4a940); border: none; border-radius: 12px;
+  padding: 14px 44px; cursor: pointer; box-shadow: 0 6px 0 #7a4a12, 0 10px 22px rgba(0,0,0,.4);
+}
+.big:hover { filter: brightness(1.07); }
+.big:active { transform: translateY(4px); box-shadow: 0 2px 0 #7a4a12; }
+.best { font-size: 17px; color: #ffd166; min-height: 22px; }
+
+/* ---- HUD ---- */
+.hud { display: flex; gap: 10px; width: 100%; }
+.hud-box, .result-box {
+  flex: 1; background: rgba(253,246,227,.12); border: 1px solid rgba(253,246,227,.35);
+  border-radius: 10px; padding: 8px 10px; text-align: center;
+}
+.label { display: block; font-size: 12px; letter-spacing: 2px; color: #a8d8d2; }
+.value { display: block; font-size: 30px; font-weight: 800; color: #fdf6e3; }
+.value.hearts { color: #ff6b6b; font-size: 26px; letter-spacing: 2px; }
+.timer-wrap {
+  position: relative; width: 100%; height: 26px; background: rgba(0,0,0,.35);
+  border-radius: 13px; overflow: hidden; border: 1px solid rgba(253,246,227,.35);
+}
+#timer-bar { height: 100%; width: 100%; background: linear-gradient(90deg, #2ecc71, #a8e063); transition: width .1s linear; }
+#timer-bar.low { background: linear-gradient(90deg, #e74c3c, #f39c12); }
+#timer-text {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6);
+}
+.required { font-size: 20px; color: #fdf6e3; }
+#required-letter {
+  display: inline-block; min-width: 52px; text-align: center; font-size: 34px; font-weight: 900;
+  color: #1d2b2a; background: #ffd166; border-radius: 10px; padding: 2px 10px; margin-left: 6px;
+  box-shadow: 0 4px 0 #7a4a12;
+}
+.chain {
+  width: 100%; min-height: 46px; display: flex; flex-wrap: wrap; gap: 6px;
+  align-items: center; justify-content: center; padding: 6px;
+  background: rgba(0,0,0,.22); border-radius: 10px;
+}
+.chain-empty { color: #a8d8d2; font-size: 15px; font-style: italic; }
+.chip {
+  background: #fdf6e3; color: #1d2b2a; font-weight: 800; font-size: 17px;
+  border-radius: 8px; padding: 5px 9px;
+}
+.chip b { font-size: 11px; color: #fff; border-radius: 4px; padding: 1px 5px; margin-left: 5px; }
+.chip b.id { background: #c0392b; }
+.chip b.en { background: #2471a3; }
+.chip i { font-style: normal; font-size: 12px; color: #7a4a12; margin-left: 4px; }
+.link { color: #ffd166; font-weight: 900; }
+.current-word {
+  font-size: 44px; font-weight: 900; letter-spacing: 8px; color: #ffd166;
+  min-height: 58px; text-align: center;
+}
+.current-word.empty { color: rgba(253,246,227,.35); }
+.rack { display: flex; gap: 10px; justify-content: center; }
+.tile {
+  width: 74px; height: 74px; font-size: 34px; font-weight: 900; color: #1d2b2a;
+  background: linear-gradient(#fdf6e3, #e8dcc0); border: none; border-radius: 12px;
+  cursor: pointer; box-shadow: 0 5px 0 #b8a67c, 0 8px 16px rgba(0,0,0,.35);
+  position: relative;
+}
+.tile:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-2px); }
+.tile.used { opacity: .28; transform: translateY(3px); box-shadow: 0 1px 0 #b8a67c; cursor: default; }
+.tile.bonus { background: linear-gradient(#ffe27a, #f4b942); box-shadow: 0 5px 0 #7a4a12, 0 8px 16px rgba(0,0,0,.35); }
+.tile.bonus span { position: absolute; top: 2px; right: 6px; font-size: 15px; color: #7a4a12; }
+.actions { display: flex; gap: 12px; }
+.btn {
+  font-size: 19px; font-weight: 800; color: #fdf6e3; background: #17605c;
+  border: 2px solid rgba(253,246,227,.5); border-radius: 10px; padding: 10px 26px; cursor: pointer;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.2); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.go { background: #27ae60; border-color: #a8e063; }
+#feedback { font-size: 19px; min-height: 26px; text-align: center; font-weight: 700; }
+#feedback.good { color: #7dff9b; }
+#feedback.bad { color: #ff8f8f; }
+#feedback.info { color: #a8d8d2; }
+.hint { font-size: 14px; color: #a8d8d2; text-align: center; }
+
+/* ---- game over ---- */
+.over-title { font-size: 58px; letter-spacing: 4px; color: #ff6b6b; text-shadow: 0 4px 0 rgba(0,0,0,.4); margin-top: 10px; }
+.reason { font-size: 19px; color: #a8d8d2; }
+.results { display: flex; gap: 10px; width: 100%; }
+.result-box.big { flex: 1.6; }
+.final-chain {
+  font-size: 16px; color: #fdf6e3; background: rgba(0,0,0,.22); border-radius: 10px;
+  padding: 10px 16px; width: 100%; text-align: center; line-height: 1.6; word-break: break-word;
+}
